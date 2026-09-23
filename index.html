@@ -482,6 +482,43 @@ table.rate td.hl{ color:var(--gold-deep); font-size:1.02rem; }
   font-size:.8rem; line-height:1.65; color:var(--ink-2); }
 .tax-note b{ color:var(--ink); }
 
+/* 상담 문의 — 계산기 결과 직후(관심이 가장 높은 지점) */
+#f-ask{ scroll-margin-top:114px; }
+@media (max-width:430px){ #f-ask{ scroll-margin-top:104px; } }
+.ask{ margin-top:28px; padding:22px 20px; background:var(--card); border:1px solid var(--line);
+  border-top:2px solid var(--gold); }
+.ask [hidden]{ display:none !important; }
+.ask-t{ font-size:1.05rem; font-weight:700; color:var(--ink); letter-spacing:-0.01em; }
+.ask-d{ margin-top:4px; font-size:.86rem; color:var(--ink-2); }
+.ask-open{ margin-top:16px; }
+.ask-form{ margin-top:6px; }
+.ask-lb{ display:block; margin:14px 0 6px; font-family:var(--num); font-size:.78rem; font-weight:600;
+  letter-spacing:.03em; color:var(--ink-3); }
+.ask-opt{ font-weight:500; letter-spacing:0; }
+.ask textarea, .ask input[type="text"]{ display:block; width:100%; box-sizing:border-box; font-family:inherit;
+  font-size:16px; line-height:1.5; color:var(--ink); background:var(--bg); border:1px solid var(--line);
+  border-radius:6px; padding:10px 12px; }
+.ask textarea{ resize:vertical; min-height:96px; }
+.ask textarea:focus, .ask input[type="text"]:focus{ outline:2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  outline-offset:1px; border-color:var(--gold); }
+.ask-chk{ display:flex; align-items:center; gap:8px; margin-top:14px; font-size:.88rem; color:var(--ink); cursor:pointer; }
+.ask-chk input{ width:18px; height:18px; margin:0; accent-color:var(--ink); flex:none; }
+.ask-attach{ margin-top:6px; padding:8px 10px; font-family:var(--num); font-size:.82rem; color:var(--ink-2);
+  background:var(--bg-alt); font-variant-numeric:tabular-nums; transition:opacity .2s; }
+.ask-attach.off{ text-decoration:line-through; opacity:.45; }
+.ask-row{ display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+@media (max-width:560px){ .ask-row{ grid-template-columns:1fr; } }
+.ask-hint{ margin-top:6px; font-size:.78rem; color:var(--ink-3); }
+.ask-priv{ margin-top:6px; font-size:.76rem; line-height:1.6; color:var(--ink-3); }
+.ask-hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.ask-form .btnf{ margin-top:18px; width:100%; }
+.ask-form .btnf[disabled]{ opacity:.6; cursor:default; }
+.ask-status{ margin-top:10px; font-size:.86rem; line-height:1.55; }
+.ask-status:empty{ display:none; }
+.ask-status.ok{ color:var(--green); font-weight:600; }
+.ask-status.err{ color:var(--bar-tax); }
+.ask-status a{ color:inherit; text-decoration:underline; }
+
 /* ---------- 절차 ---------- */
 .steps{ counter-reset:s; border-top:1.5px solid var(--ink); }
 .step{ counter-increment:s; display:grid; grid-template-columns:44px 1fr; gap:14px;
@@ -739,7 +776,7 @@ html.js .reveal.in{ opacity:1; transform:none; }
       <a href="#f-steps">절차</a>
       <a href="#f-risk">위험</a>
       <a href="#f-faq">FAQ</a>
-      <a class="subnav-cta" href="mailto:he.uniq@gmail.com?subject=뮤사이인베스트먼트조합 문의">문의</a>
+      <a class="subnav-cta" href="#f-ask">문의</a>
     </div>
   </nav>
 
@@ -807,6 +844,36 @@ html.js .reveal.in{ opacity:1; transform:none; }
           <span><i class="cb-inc"></i>내 소득</span><span><i class="cb-fund"></i>출자금 (조합 지분 · 3년 보유)</span>
         </div>
         <p class="cmp-foot">두 줄의 길이는 같습니다 — 세금이 줄어든 만큼(초록) 내 쪽으로 넘어옵니다. 지방소득세(10%) 별도.</p>
+      </div>
+
+      <div class="ask reveal" id="f-ask">
+        <p class="ask-t">이 금액 기준으로 상담받기</p>
+        <p class="ask-d">궁금한 점을 남겨주시면 조합 운용 담당자가 직접 답변드립니다.</p>
+        <button type="button" class="btnf ask-open" id="askOpen" aria-expanded="false" aria-controls="askForm">상담 문의 남기기 <span class="arr" aria-hidden="true">→</span></button>
+        <form class="ask-form" id="askForm" hidden novalidate>
+          <label class="ask-lb" for="askMsg">문의 내용</label>
+          <textarea id="askMsg" rows="4" maxlength="2000" placeholder="예) 제 과세표준이면 올해 출자하는 게 유리한가요?"></textarea>
+          <label class="ask-chk"><input type="checkbox" id="askAttach" checked> 계산기 입력값 함께 보내기</label>
+          <p class="ask-attach" id="askAttachTxt"></p>
+          <div class="ask-row">
+            <div>
+              <label class="ask-lb" for="askName">이름 <span class="ask-opt">(선택)</span></label>
+              <input id="askName" type="text" autocomplete="name" maxlength="40">
+            </div>
+            <div>
+              <label class="ask-lb" for="askContact">연락처 <span class="ask-opt">(선택)</span></label>
+              <input id="askContact" type="text" autocomplete="tel" maxlength="80" placeholder="전화번호 또는 이메일">
+            </div>
+          </div>
+          <p class="ask-hint">연락처를 남기지 않으시면 개별 답변을 드릴 수 없습니다.</p>
+          <div id="askConsentBox" hidden>
+            <label class="ask-chk"><input type="checkbox" id="askConsent"> 개인정보 수집·이용에 동의합니다</label>
+            <p class="ask-priv">수집 항목: 이름·연락처 · 이용 목적: 문의 답변 · 보유 기간: 답변 완료 후 1년 뒤 파기. 문의는 이메일 전송 서비스 FormSubmit(미국)을 거쳐 담당자에게 전달됩니다. 동의하지 않으셔도 이름·연락처를 비우면 문의를 보낼 수 있습니다.</p>
+          </div>
+          <input type="text" id="askHp" class="ask-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btnf" id="askSend">보내기</button>
+          <p class="ask-status" id="askStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
 
       <div class="tax-note reveal" id="calcnote">
@@ -974,7 +1041,7 @@ var LEGACY = {
 
 /* ---------- 페이지 라우팅: home / company / fund ---------- */
 var COMPANY = { 'company':1, 'business':1, 'history':1, 'credentials':1, 'contact':1 };
-var FUND = { 'fund':1, 'f-benefit':1, 'f-calc':1, 'f-steps':1, 'f-risk':1, 'f-faq':1 };
+var FUND = { 'fund':1, 'f-benefit':1, 'f-calc':1, 'f-ask':1, 'f-steps':1, 'f-risk':1, 'f-faq':1 };
 var lastView = null;
 function route(moveFocus){
   var h = location.hash;
@@ -1167,7 +1234,7 @@ function calc(){
   setVal('rSave', fmt(save) + '원');
   setVal('rSaveL', fmt(Math.round(save * 1.1)) + '원');
   setVal('rRoi', inv > 0 ? (save / inv * 100).toFixed(1) + '%' : '–');
-  paintRange('incomeRange'); paintRange('investRange'); setBubbles(inc, inv);
+  paintRange('incomeRange'); paintRange('investRange'); setBubbles(inc, inv); askSync(inc, inv, save);
   cmpUpdate({ inc: inc, capped: capped, save: save, after: after, inv: inv });
 }
 /* 채움 그라데이션 — 22px 썸 중심에서 정확히 끝나도록(style.backgroundImage: 축약형은 background-clip을 초기화) */
@@ -1219,6 +1286,87 @@ function bindPair(textId, rangeId){
 bindPair('income', 'incomeRange');
 bindPair('invest', 'investRange');
 calc();
+
+/* ---------- 상담 문의 폼 (정적 사이트 → FormSubmit 경유 이메일) ---------- */
+function askWon(n){
+  n = Math.round(n);
+  var eok = Math.floor(n / 1e8), man = Math.round((n % 1e8) / 1e4);
+  if (man === 10000){ eok++; man = 0; }
+  var out = (eok ? eok + '억' : '') + (man ? (eok ? ' ' : '') + man.toLocaleString('ko-KR') + '만' : '');
+  return (out || '0') + ' 원';
+}
+function askSync(inc, inv, save){
+  var t = document.getElementById('askAttachTxt');
+  if (t) t.textContent = '과세표준 ' + askWon(inc) + ' · 출자금 ' + askWon(inv) + ' · 예상 절세액 약 ' + askWon(save * 1.1) + '(지방세 포함)';
+}
+(function(){
+  var open = document.getElementById('askOpen'), form = document.getElementById('askForm');
+  if (!open || !form) return;
+  function $(id){ return document.getElementById(id); }
+  var msg = $('askMsg'), att = $('askAttach'), attT = $('askAttachTxt'), nm = $('askName'), ct = $('askContact'),
+      cbox = $('askConsentBox'), cons = $('askConsent'), hp = $('askHp'), send = $('askSend'), st = $('askStatus');
+  var to = 'he.uniq' + '@' + 'gmail.com';
+  /* 광고 성과 확인용 유입 경로 (Meta는 링크에 fbclid를 자동으로 붙임) */
+  var src = (function(){
+    var q = new URLSearchParams(location.search), a = [];
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function(k){ if (q.get(k)) a.push(k + '=' + q.get(k)); });
+    if (q.get('fbclid')) a.push('Meta 광고(fbclid)');
+    var ref = document.referrer ? document.referrer.split('/')[2] : '';
+    if (ref && ref !== location.host) a.push('ref=' + ref);
+    return a.join(' · ') || '직접 방문';
+  })();
+  function show(){ form.hidden = false; open.hidden = true; open.setAttribute('aria-expanded', 'true'); }
+  open.addEventListener('click', function(){ show(); msg.focus(); });
+  function onHash(){ if (location.hash === '#f-ask') show(); }
+  window.addEventListener('hashchange', onHash);
+  onHash();
+  att.addEventListener('change', function(){ attT.classList.toggle('off', !att.checked); });
+  function needConsent(){ return !!(nm.value.trim() || ct.value.trim()); }
+  function syncConsent(){ cbox.hidden = !needConsent(); }
+  nm.addEventListener('input', syncConsent);
+  ct.addEventListener('input', syncConsent);
+  function say(cls, html){ st.className = 'ask-status ' + cls; st.innerHTML = html; }
+  form.addEventListener('input', function(){ if (st.className.indexOf('ok') > -1) say('', ''); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var m = msg.value.trim(), name = nm.value.trim(), contact = ct.value.trim();
+    if (!m){ say('err', '문의 내용을 입력해 주세요.'); msg.focus(); return; }
+    if (needConsent() && !cons.checked){
+      say('err', '이름·연락처를 함께 보내려면 개인정보 수집·이용에 동의해 주세요.'); cons.focus(); return;
+    }
+    var data = {
+      _subject: '[뮤사이 사이트] 상담 문의' + (name ? ' — ' + name : ''),
+      _template: 'table',
+      _honey: hp.value,
+      '문의 내용': m,
+      '계산기 입력값': att.checked ? attT.textContent : '(보내지 않음)',
+      '이름': name || '(미입력)',
+      '연락처': contact || '(미입력)',
+      '유입 경로': src
+    };
+    send.disabled = true; send.textContent = '보내는 중…'; say('', '');
+    fetch('https://formsubmit.co/ajax/' + to, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (String(j.success) !== 'true') throw new Error(j.message || 'fail');
+        form.reset(); attT.classList.remove('off'); syncConsent();
+        say('ok', contact
+          ? '보냈습니다. 남겨주신 연락처로 영업일 기준 1~2일 안에 연락드리겠습니다.'
+          : '보냈습니다. 연락처가 없어 개별 답변은 어렵지만, 보내주신 내용은 꼼꼼히 확인하겠습니다.');
+      })
+      .catch(function(){
+        var body = encodeURIComponent(m + (att.checked ? '\n\n[계산기] ' + attT.textContent : '')
+          + (name ? '\n이름: ' + name : '') + (contact ? '\n연락처: ' + contact : ''));
+        say('err', '전송에 실패했습니다. <a href="mailto:' + to + '?subject=' + encodeURIComponent('뮤사이 상담 문의')
+          + '&body=' + body + '">이메일로 보내기</a>를 눌러 주세요.');
+      })
+      .then(function(){ send.disabled = false; send.textContent = '보내기'; });
+  });
+})();
 
 route(false);
 </script>
